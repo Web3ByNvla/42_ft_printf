@@ -1,19 +1,20 @@
-NAME    = libftprintf.a
-
-CC      = cc
-CFLAGS  = -Wall -Wextra -Werror
-AR      = ar rcs
-RM      = rm -f
-SRCS    = ft_printf.c util.c
-OBJS    = $(SRCS:.c=.o)
+NAME     = libftprintf.a
+CC       = cc
+CFLAGS   = -Wall -Wextra -Werror
+INCLUDES = -Iincludes
+AR       = ar rcs
+RM       = rm -f
+SRCS     = ft_printf.c base_assets.c string_assets.c
+OBJS     = $(SRCS:.c=.o)
+HEADER   = includes/ft_printf.h
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
 	$(AR) $(NAME) $(OBJS)
 
-%.o: %.c ft_printf.h
-	$(CC) $(CFLAGS) -c $< -o $@
+%.o: %.c $(HEADER)
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
 	$(RM) $(OBJS)

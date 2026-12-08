@@ -6,31 +6,28 @@
 /*   By: gunovell <gunovell@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 10:16:26 by gunovell          #+#    #+#             */
-/*   Updated: 2026/12/04 15:15:38 by gunovell         ###   ########lyon.fr   */
+/*   Updated: 2026/12/08 09:30:32 by gunovell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include <stdarg.h>
 #include "ft_printf.h"
-#include <unistd.h>
 
-static int check_percent(char format)
+static int	check_percent(char format)
 {
 	if (format == '%')
 		return (1);
 	return (0);
 }
 
-static int get_specifier(char specifier, va_list *arg, int fd)
+static int	get_specifier(char specifier, va_list *arg, int fd)
 {
 	if (specifier == 'c')
 		return (ft_putchar_fd((char)va_arg(*arg, int), fd));
 	else if (specifier == 's')
 		return (ft_putstr_fd(va_arg(*arg, char *), fd));
-	else if (specifier ==  'p')
-		return (write(1, "0x", 2) +
-		ft_putnbr_base((unsigned long)va_arg(*arg, int), specifier, fd));
+	else if (specifier == 'p')
+		return (pointer(arg, fd, specifier));
 	else if (specifier == 'd' || specifier == 'i')
 		return (ft_putnbr_fd(va_arg(*arg, int), fd));
 	else if (specifier == 'u')
@@ -47,15 +44,15 @@ static int get_specifier(char specifier, va_list *arg, int fd)
 int	ft_printf(const char *format, ...)
 {
 	va_list		arg;
-	va_start	(arg, format);
 	int			i;
 	int			count_bytes;
 
 	if (!format)
 		return (-1);
+	va_start (arg, format);
 	count_bytes = 0;
 	i = 0;
-	while(format[i])
+	while (format[i])
 	{
 		if (check_percent(format[i]) && format[i + 1])
 		{
@@ -65,10 +62,7 @@ int	ft_printf(const char *format, ...)
 			i++;
 		}
 		else
-		{
-			ft_putchar_fd(format[i], 1);
-			count_bytes++;
-		}
+			count_bytes += ft_putchar_fd(format[i], 1);
 		i++;
 	}
 	va_end(arg);
